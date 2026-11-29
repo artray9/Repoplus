@@ -46,19 +46,19 @@ A     @    185.199.111.153
 CNAME www  <USERNAME>.github.io
 ```
 
-### 3. Backend на Railway
+### 3. Backend на Render
 
-Создайте проект → Deploy from GitHub repo → выберите папку `/backend`. Добавьте PostgreSQL.
+Создайте Web Service из GitHub-репозитория. Root Directory: `/backend`. База данных — PostgreSQL в Neon.
 
 #### Переменные окружения
 
 ```
 # Обязательные
-DATABASE_URL          = (Railway проставит сам)
+DATABASE_URL          = <строка подключения Neon PostgreSQL>
 JWT_SECRET            = <длинная случайная строка>
 JWT_REFRESH_SECRET    = <другая длинная случайная строка>
 FRONTEND_URL          = https://repoplus.kz
-BACKEND_URL           = https://repoplus-production.up.railway.app
+BACKEND_URL           = https://api.repoplus.kz
 PORT                  = 3001
 
 # Открытая регистрация (по умолчанию true)
@@ -106,8 +106,8 @@ TZ                    = Asia/Almaty
 2. **APIs & Services → Credentials → Create Credentials → OAuth Client ID**:
    - Application type: `Web application`
    - Authorized JavaScript origins: `https://repoplus.kz`, `https://<USERNAME>.github.io`
-   - Authorized redirect URIs: `https://repoplus-production.up.railway.app/api/auth/google/callback`
-3. Скопируйте `Client ID` и `Client Secret` → положите в Railway как `GOOGLE_LOGIN_CLIENT_ID` и `GOOGLE_LOGIN_CLIENT_SECRET`.
+   - Authorized redirect URIs: `https://api.repoplus.kz/api/auth/google/callback`
+3. Скопируйте `Client ID` и `Client Secret` → добавьте в Render как `GOOGLE_LOGIN_CLIENT_ID` и `GOOGLE_LOGIN_CLIENT_SECRET`.
 4. В **OAuth consent screen** добавьте scope `email`, `profile`, `openid`.
 5. Если пока в Testing — добавьте Test users.
 6. Для подключения Google Ads API (выгрузка кабинетов клиентов) можно использовать тот же ID или отдельный — переменные `GOOGLE_CLIENT_ID`/`SECRET`.
