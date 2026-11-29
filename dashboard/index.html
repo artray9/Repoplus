@@ -552,7 +552,7 @@ async function submitWish() {
   if (!text) { document.getElementById('wishText').focus(); return; }
   btn.disabled = true; btn.textContent = 'Отправляю...';
   try {
-    await fetch('https://repoplus-production.up.railway.app/api/wishes', {
+    await fetch('https://api.repoplus.kz/api/wishes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text, email }),

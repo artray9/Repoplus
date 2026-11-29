@@ -9,7 +9,7 @@ const { query } = require('../db');
 const router = express.Router();
 
 const FRONTEND_URL      = process.env.FRONTEND_URL || 'https://repoplus.kz';
-const BACKEND_URL       = process.env.BACKEND_URL  || 'https://repoplus-production.up.railway.app';
+const BACKEND_URL       = process.env.BACKEND_URL  || 'https://api.repoplus.kz';
 const SUPER_ADMIN_EMAIL = (process.env.SUPER_ADMIN_EMAIL || '').toLowerCase();
 // Открытая регистрация: новые юзеры сразу становятся admin своего тенанта.
 // Если хотите вернуть pending-flow — поставьте ENV OPEN_SIGNUP=false
