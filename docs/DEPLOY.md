@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Railway — переменные окружения
+## 1. Render — переменные окружения
 
 Текущие переменные (из твоего скриншота — всё это уже есть, переименовывать не надо):
 
@@ -12,8 +12,8 @@
 ✓ ADMIN_SECRET
 ✓ AMO_CLIENT_ID
 ✓ AMO_CLIENT_SECRET
-✓ BACKEND_URL              = https://repoplus-production.up.railway.app
-✓ DATABASE_URL             (Railway проставил автоматически)
+✓ BACKEND_URL              = https://api.repoplus.kz
+✓ DATABASE_URL             (строка подключения Neon PostgreSQL)
 ✓ FB_APP_ID
 ✓ FB_APP_SECRET
 ✓ FRONTEND_URL             = https://repoplus.kz
@@ -40,7 +40,7 @@
    Для логов (cron уже привязан явно к Asia/Almaty в коде).
 
 ➕ EXTRA_ORIGINS           = https://your-domain.com,https://staging.repoplus.kz
-   Дополнительные домены для CORS. *.github.io, *.up.railway.app, *.vercel.app
+   Дополнительные домены для CORS. *.github.io, *.onrender.com, *.vercel.app
    уже разрешены автоматически.
 
 ➕ LOW_BALANCE_THRESHOLD   = 100
@@ -70,8 +70,8 @@
 Должно быть ОБА URI:
 
 ```
-✓ https://repoplus-production.up.railway.app/api/oauth/google/callback   (уже добавлен — для Google Ads подключения)
-➕ https://repoplus-production.up.railway.app/api/auth/google/callback   (НОВЫЙ — для Sign in with Google)
+✓ https://api.repoplus.kz/api/oauth/google/callback   (для Google Ads подключения)
+✓ https://api.repoplus.kz/api/auth/google/callback    (для Sign in with Google)
 ```
 
 Заметь — разные пути: `/api/oauth/...` vs `/api/auth/...`.
@@ -114,9 +114,9 @@ git push origin main
 
 Это запустит:
 - **GitHub Actions: pages.yml** → деплой статики на GitHub Pages (5-10 сек)
-- **GitHub Actions: deploy.yml** → деплой backend на Railway (1-2 минуты)
+- **Render GitHub integration** → автоматический деплой backend из ветки `main`
 
-Проверь логи на Railway: должно быть `[MIGRATE] complete` и `Repoplus API running on 0.0.0.0:3001`.
+Проверь логи на Render: должно быть `[MIGRATE] complete` и `Repoplus API running on 0.0.0.0:3001`.
 
 ---
 
@@ -127,7 +127,7 @@ git push origin main
 ```
 ✓ https://repoplus.kz/                                       — лендинг открывается
 ✓ https://repoplus.kz/register.html                          — есть кнопка "Зарегистрироваться через Google"
-✓ https://repoplus-production.up.railway.app/api/health      — {"status":"ok", ...}
+✓ https://api.repoplus.kz/api/health                         — {"status":"ok", ...}
 ```
 
 Зарегистрируйся через email:
@@ -260,7 +260,7 @@ git reset --hard <hash>
 git push --force origin main
 ```
 
-Railway автоматически переразвернётся на старом коммите.
+Render автоматически переразвернётся на старом коммите.
 
 ---
 

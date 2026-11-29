@@ -14,10 +14,10 @@ Repoplus — SaaS-платформа сквозной аналитики для 
 |-------------|-------------------------------------|-----------------------------------------|
 | Frontend    | React + Vite + Tailwind CSS         | SPA, быстрая разработка, гибкий UI     |
 | Backend     | Node.js + Express                   | Быстро, JS-стек, хорошие OAuth libs    |
-| База данных | PostgreSQL (Supabase)               | Реляционная, бесплатный tier, REST API |
+| База данных | PostgreSQL (Neon)                   | Реляционная, управляемый PostgreSQL    |
 | Авторизация | JWT + bcrypt                        | Stateless, мультиклиентность           |
 | Хостинг FE  | GitHub Pages / Vercel               | Текущий домен, бесплатно               |
-| Хостинг BE  | Railway / Render                    | Бесплатный tier, авто-деплой из GitHub |
+| Хостинг BE  | Render (`api.repoplus.kz`)          | Авто-деплой из GitHub, custom domain   |
 | Очередь     | node-cron (потом Bull + Redis)      | Scheduled pulls из API                 |
 
 ---
