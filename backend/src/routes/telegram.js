@@ -9,7 +9,7 @@ const { getBotInfo, sendMessage, sendBroadcast } = require('../services/telegram
 
 const router = express.Router();
 
-const BACKEND_URL = process.env.BACKEND_URL || 'https://repoplus-production.up.railway.app';
+const BACKEND_URL = process.env.BACKEND_URL || 'https://api.repoplus.kz';
 
 // ── WEBHOOK (публичный — Telegram сюда POST-ит) ───────────────────
 router.post('/webhook', async (req, res) => {

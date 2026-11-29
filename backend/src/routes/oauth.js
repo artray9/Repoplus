@@ -19,7 +19,7 @@ const { encrypt, decrypt } = require('../lib/crypto');
 const router = express.Router();
 
 const FRONTEND_URL = process.env.FRONTEND_URL || 'https://repoplus.kz';
-const BACKEND_URL  = process.env.BACKEND_URL  || 'https://repoplus-production.up.railway.app';
+const BACKEND_URL  = process.env.BACKEND_URL  || 'https://api.repoplus.kz';
 
 const desktopStartLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false });
 const desktopPollLimiter  = rateLimit({ windowMs: 15 * 60 * 1000, max: 300, standardHeaders: true, legacyHeaders: false });
