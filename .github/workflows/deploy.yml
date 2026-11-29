@@ -1,15 +1,15 @@
-name: Deploy to Railway
+name: Deploy to Render
 
-# Railway автоматически деплоит при пуше в main через GitHub интеграцию.
+# Render автоматически деплоит при пуше в main через GitHub интеграцию.
 # Этот workflow отключён чтобы избежать дублирования.
 
 on:
   workflow_dispatch: # только ручной запуск если нужно
 
 jobs:
-  # Railway деплоит автоматически — отдельный CI шаг не нужен
+  # Render деплоит автоматически — отдельный CI шаг не нужен
   noop:
-    name: Railway auto-deploys on push
+    name: Render auto-deploys on push
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Railway handles deployment automatically via GitHub integration"
+      - run: echo "Render handles deployment automatically via GitHub integration"
